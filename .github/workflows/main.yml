@@ -1,0 +1,26 @@
+name: onestepahead
+
+on: 
+  push:
+    branches:
+      - master
+  
+      
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: execute code
+        run: echo " pipeline running"
+      - name: failure
+        if: failure()
+        run: echo " please check the pipeline"
+      
+        
+
+      
+  
+   
+      
+      
